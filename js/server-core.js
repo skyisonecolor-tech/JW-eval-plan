@@ -159,6 +159,32 @@ var ServerCore = (function () {
       store.put(statusKey(tk(req), req.sid), st, who(req));
       return ok({ ver: r.ver, state: st.state });
     };
+    // 여러 항목을 한 번에 저장(교사 화면은 이 컴퓨터에 먼저 저장해 두었다가 모아서 보낸다)
+    A.saveMany = function (req) {
+      if (!teacherOk(req)) return err('로그인이 필요합니다.', 'AUTH');
+      var t = tk(req), secs = req.secs || {}, names = Object.keys(secs).filter(function (s) { return SECS.indexOf(s) >= 0; });
+      if (!names.length) return err('저장할 항목이 없습니다.');
+      var st = val(statusKey(t, req.sid), null) || { state: '작성 중' }, today = kst(env.now());
+      if (st.dailySnap !== today) { makeSnap(t, req.sid, 'daily', '그날 처음 고치기 전 상태', '자동'); st.dailySnap = today; }
+      var vers = {}, conflicts = {}, saved = 0;
+      names.forEach(function (s) {
+        var k = 'plan:' + t + ':' + req.sid + ':' + s, cur = store.get(k), x = secs[s] || {};
+        if (cur && !x.force && +x.baseVer !== +cur.ver) {
+          if (JSON.stringify(cur.v) === JSON.stringify(x.v)) { vers[s] = cur.ver; return; } // 이미 같은 내용(닫을 때 보낸 것 등)
+          conflicts[s] = cur; return;
+        }
+        vers[s] = store.put(k, x.v, who(req)).ver; saved++;
+      });
+      if (saved) {
+        if (st.state === '제출') st.state = '제출 후 수정됨';
+        if (!st.state || st.state === '미작성') st.state = '작성 중';
+      }
+      if (req.warn) { st.warn = req.warn; st.msgs = req.msgs || []; }
+      if (req.teachers) st.teachers = req.teachers;
+      st.updated = env.now(); st.by = who(req);
+      store.put(statusKey(t, req.sid), st, who(req));
+      return ok({ vers: vers, conflicts: conflicts, state: st.state });
+    };
     A.submit = function (req) {
       if (!teacherOk(req)) return err('로그인이 필요합니다.', 'AUTH');
       var st = val(statusKey(tk(req), req.sid), null) || {};

@@ -73,7 +73,7 @@
         if (!X.me) X.me = ((plan.head || {}).teachers || []).filter(Boolean)[0] || '';
         if (fresh) { Object.keys(base).forEach(function (k) { X.dirty[k] = 1; }); if (plan.std0) X.dirty.std0 = 1; }
         done(); T.render();
-        if (fresh) T.scheduleSave();
+        T.mergeDraft().then(function () { if (fresh) T.save(); T.showSave(); });
       });
     });
   };
@@ -84,7 +84,7 @@
     var subj = X.subj, st = S.status[subj.id] || {};
     App.setTop(S.term.year + '학년도 ' + S.term.sem + '학기 · <b>' + subj.grade + '학년 ' + esc(subj.name) + '</b> · ' + subj.credits + '단위 · ' + esc(subj.category),
       X.readonly ? '<span class="tag" style="background:#fff3cd;color:#7a5a00">관리자 · 읽기 전용</span> <button data-act="roBack">관리자 화면으로</button>' :
-      '<span class="st ' + App.stClass(st.state) + '" id="stTag">' + esc(st.state || '작성 중') + '</span> <button data-act="tSnaps">저장 기록</button> <button data-act="tMenu">메뉴 ▾</button> <button data-act="goHome">과목 목록</button>');
+      '<span class="st ' + App.stClass(st.state) + '" id="stTag">' + esc(st.state || '작성 중') + '</span> <button class="pri" data-act="tSave" title="서버에 바로 저장 (Ctrl+S)">저장</button> <button data-act="tFinish">작업 마치기</button> <button data-act="tSnaps">저장 기록</button> <button data-act="tMenu">메뉴 ▾</button> <button data-act="goHome">과목 목록</button>');
     var steps = STEPS.filter(function (s) { return s.n !== 0 || X.needStd0; });
     var h = '';
     var fr = (X.status || {}).fixReq || st.fixReq;
@@ -140,41 +140,147 @@
     if (el.dataset.rr) T.renderStep(); // 구조가 바뀌는 입력
     else if (el.dataset.live) T.liveUpdate();
   }
-  var saveTimer = null, refTimer = null;
-  T.scheduleSave = function () { $('saveTag').className = 'save ing'; $('saveTag').textContent = '저장 대기…'; clearTimeout(saveTimer); saveTimer = setTimeout(T.save, 1300); };
+  /* ================= 저장: 이 컴퓨터에 먼저 → 서버에는 모아서 =================
+   * · 입력하면 곧바로 이 브라우저(localStorage)에 저장한다 → 창이 갑자기 닫혀도 남는다
+   * · 서버에는 변경이 있을 때만 2분마다, 또는 [저장]·Ctrl+S·[작업 마치기]·다른 창으로 갈 때 한 번에 보낸다
+   * · 창을 닫으면 브라우저 기본 경고를 띄우고, 닫히는 순간에도 서버로 한 번 더 보낸다 */
+  var SYNC_MS = 2 * 60 * 1000;
+  var saveTimer = null, refTimer = null, stashTimer = null, syncing = null;
+  function draftKey() { return 'epc:draft:' + S.tk + ':' + X.subj.id; }
+  T.stash = function () {
+    if (!X || X.readonly) return;
+    try {
+      if (Object.keys(X.dirty).length) localStorage.setItem(draftKey(), JSON.stringify({ plan: X.plan, ver: X.ver, dirty: X.dirty, at: Date.now(), me: X.me }));
+      else localStorage.removeItem(draftKey());
+      X.stashFail = false;
+    } catch (e) { X.stashFail = true; } // 저장 공간이 없으면 서버 저장으로 바로 넘어간다
+  };
+  T.dirty = function (sec) {
+    if (X.readonly) return;
+    X.dirty[sec] = 1;
+    clearTimeout(stashTimer); stashTimer = setTimeout(function () { T.stash(); if (X.stashFail) T.save(); T.showSave(); }, 300);
+    T.showSave(); T.scheduleRefresh();
+    if (!saveTimer) saveTimer = setTimeout(function () { saveTimer = null; T.save(); }, SYNC_MS);
+  };
+  T.scheduleSave = function () { if (!saveTimer) saveTimer = setTimeout(function () { saveTimer = null; T.save(); }, SYNC_MS); };
   T.scheduleRefresh = function () { clearTimeout(refTimer); refTimer = setTimeout(T.refresh, 350); };
-  T.save = function () {
-    var secs = Object.keys(X.dirty); if (!secs.length) { var tg0 = $('saveTag'); if (tg0 && !tg0.textContent) { tg0.className = 'save'; tg0.textContent = '모두 저장됨'; } return Promise.resolve(); }
+  T.showSave = function (fail) {
+    var tg = $('saveTag'); if (!tg || !X || X.readonly) return;
+    var n = Object.keys(X.dirty).length;
+    if (syncing) { tg.className = 'save ing'; tg.textContent = '서버에 저장 중…'; return; }
+    if (fail) { tg.className = 'save err'; tg.textContent = (fail === 'BUSY' ? '서버가 바빠 잠시 뒤 다시 저장' : fail === 'NET' ? '연결 끊김 · 이 컴퓨터에는 저장됨' : fail === 'AUTH' ? '로그인 만료 · 이 컴퓨터에는 저장됨' : '서버 저장 실패 · 이 컴퓨터에는 저장됨'); return; }
+    if (n) { tg.className = 'save ing'; tg.textContent = '이 컴퓨터에 저장됨 · 서버 저장 대기'; tg.title = '변경이 있으면 2분마다 서버에 저장합니다. 바로 저장하려면 [저장] 또는 Ctrl+S'; return; }
+    tg.className = 'save'; tg.textContent = X.lastSync ? '서버에 저장됨 ' + App.fmtTime(X.lastSync).split(' ')[1] : '모두 저장됨';
+  };
+  function payload(secs, force) {
+    var M = T.validate(), o = {};
+    secs.forEach(function (sec) { o[sec] = { v: X.plan[sec], baseVer: X.ver[sec] || 0, force: !!(force && force[sec]) }; });
+    return { tk: S.tk, sid: X.subj.id, token: X.token, secs: o, warn: C.count(M), msgs: M.map(function (m) { return { t: m.tier, s: m.step, m: m.msg }; }), teachers: (X.plan.head || {}).teachers, by: X.me };
+  }
+  // 서버 저장. 진행 중이면 그 저장이 끝난 뒤 한 번 더 확인한다.
+  T.save = function (force) {
+    if (!X || X.readonly) return Promise.resolve(true);
+    if (syncing) return syncing.then(function () { return Object.keys(X.dirty).length ? T.save(force) : !X.syncFail; });
+    clearTimeout(saveTimer); saveTimer = null;
+    var secs = Object.keys(X.dirty);
+    if (!secs.length) { X.syncFail = null; T.showSave(); return Promise.resolve(true); }
+    var sent = {}; secs.forEach(function (k) { sent[k] = JSON.stringify(X.plan[k]); });
     X.dirty = {};
-    var M = T.validate(), w = C.count(M), msgs = M.map(function (m) { return { t: m.tier, s: m.step, m: m.msg }; });
-    $('saveTag').className = 'save ing'; $('saveTag').textContent = '저장 중…';
-    var chain = Promise.resolve(), fail = false;
-    secs.forEach(function (sec) {
+    var subj = X.subj, my = X;
+    syncing = App.call('saveMany', payload(secs, force), true).then(function (r) {
+      if (X !== my) return; // 다른 과목으로 옮긴 경우
+      var fail = null;
+      if (!r.ok) {
+        fail = r.code || 'ERR'; secs.forEach(function (k) { X.dirty[k] = 1; });
+      } else {
+        Object.keys(r.vers || {}).forEach(function (k) { X.ver[k] = r.vers[k]; if (JSON.stringify(X.plan[k]) !== sent[k]) X.dirty[k] = 1; }); // 보내는 사이 또 고친 것은 다음에
+        var st = S.status[subj.id] = S.status[subj.id] || {}; st.state = r.state;
+        var tg = $('stTag'); if (tg) { tg.textContent = r.state; tg.className = 'st ' + App.stClass(r.state); }
+        X.lastSync = Date.now();
+        var cf = Object.keys(r.conflicts || {});
+        if (cf.length) { cf.forEach(function (k) { X.dirty[k] = 1; }); X.pendingConflicts = r.conflicts; }
+      }
+      X.syncFail = fail; T.stash();
+      return fail;
+    }).then(function (fail) {
+      syncing = null; if (X !== my) return false;
+      T.showSave(fail);
+      if (fail === 'AUTH') { T.relogin(); return false; }
+      if (fail) { X.retry = Math.min((X.retry || 0) + 1, 4); saveTimer = setTimeout(function () { saveTimer = null; T.save(); }, 5000 * Math.pow(2, X.retry - 1)); return false; }
+      X.retry = 0;
+      if (X.pendingConflicts) { var c = X.pendingConflicts; X.pendingConflicts = null; return T.resolveConflicts(c).then(function () { return true; }); }
+      if (Object.keys(X.dirty).length) T.scheduleSave();
+      return true;
+    });
+    T.showSave();
+    return syncing;
+  };
+  // 같은 과목을 다른 곳에서 먼저 고친 항목: 하나씩 어느 쪽을 남길지 묻는다
+  T.resolveConflicts = function (conf, fromDraft) {
+    var keys = Object.keys(conf), force = {}, chain = Promise.resolve();
+    keys.forEach(function (sec) {
       chain = chain.then(function () {
-        return App.call('save', { tk: S.tk, sid: X.subj.id, token: X.token, sec: sec, v: X.plan[sec], baseVer: X.ver[sec] || 0, warn: w, msgs: msgs, teachers: (X.plan.head || {}).teachers, by: X.me }, true).then(function (r) {
-          if (!r.ok) { fail = r.code || 'ERR'; X.dirty[sec] = 1; if (r.code === 'AUTH') { sessionStorage.removeItem('tok:' + S.tk + ':' + X.subj.id); App.alert('로그인이 만료되었습니다. 과목을 다시 열어 주세요.'); } return; }
-          if (r.conflict && JSON.stringify(r.server.v) === JSON.stringify(X.plan[sec])) { X.ver[sec] = r.server.ver; return; }
-          if (r.conflict) return T.conflict(sec, r.server);
-          X.ver[sec] = r.ver;
-          var st = S.status[X.subj.id] = S.status[X.subj.id] || {}; st.state = r.state; st.warn = w;
-          var tg = $('stTag'); if (tg) { tg.textContent = r.state; tg.className = 'st ' + App.stClass(r.state); }
+        var server = conf[sec];
+        return App.modal('<h3>' + (fromDraft ? '이 컴퓨터에 서버에 올리지 못한 내용이 있습니다' : '다른 곳에서 먼저 고쳤습니다') + '</h3><div>\'' + esc(secName(sec)) + '\' 항목을 ' + esc(server.by || '다른 선생님') + '이(가) ' + App.fmtTime(server.upd) + '에 서버에 저장했습니다.' +
+          (fromDraft ? '<br>이 컴퓨터에는 그보다 앞서 고친 뒤 서버에 올리지 못한 내용(' + App.fmtTime(fromDraft) + ')이 남아 있습니다.' : '') + '<br>어느 내용을 남길까요?</div>' +
+          '<div class="acts"><button data-close="server">서버 내용으로</button><button class="pri" data-close="mine">' + (fromDraft ? '이 컴퓨터 내용으로' : '내 내용으로 덮어쓰기') + '</button></div>', { sticky: true }).then(function (v) {
+          if (v === 'mine') { force[sec] = 1; X.dirty[sec] = 1; }
+          else { X.plan[sec] = server.v; X.ver[sec] = server.ver; delete X.dirty[sec]; }
         });
       });
     });
-    return chain.then(function () {
-      // 서버가 바쁘거나 연결이 끊기면 내용은 화면에 그대로 두고, 간격을 늘려 가며 자동으로 다시 저장한다
-      X.retry = fail ? Math.min((X.retry || 0) + 1, 4) : 0;
-      $('saveTag').className = 'save' + (fail ? ' err' : '');
-      $('saveTag').textContent = !fail ? '저장됨 ' + App.fmtTime(Date.now()).split(' ')[1] : (fail === 'BUSY' ? '저장 순서 기다리는 중…' : fail === 'NET' ? '연결 끊김 · 다시 시도합니다' : '저장 실패 · 다시 시도합니다');
-      if (fail && fail !== 'AUTH') { clearTimeout(saveTimer); saveTimer = setTimeout(T.save, 1300 * Math.pow(2, X.retry)); }
+    return chain.then(function () { T.stash(); T.renderStep(); if (Object.keys(force).length) return T.save(force); T.showSave(); });
+  };
+  // 로그인(6시간)이 끝났을 때: 비밀번호만 다시 넣고 이어서 저장
+  T.relogin = function () {
+    if (X.reloginOpen) return; X.reloginOpen = true;
+    App.modal('<h3>로그인이 끝났습니다</h3><div class="note">작성한 내용은 이 컴퓨터에 저장되어 있습니다. 과목 비밀번호를 다시 넣으면 서버에 이어서 저장합니다.</div><div class="f2" style="margin-top:8px"><label>과목 비밀번호</label><input id="rpw" type="password"></div><div class="acts"><button data-close="cancel">나중에</button><button class="pri" data-close="ok">확인</button></div>',
+      { collect: function (bg) { return bg.querySelector('#rpw').value; } }).then(function (pw) {
+      X.reloginOpen = false; if (pw == null) return;
+      App.call('auth', { tk: S.tk, sid: X.subj.id, pw: pw, by: X.me }).then(function (r) {
+        if (!r.ok || !r.token) return; X.token = r.token; sessionStorage.setItem('tok:' + S.tk + ':' + X.subj.id, r.token); T.save();
+      });
     });
   };
-  T.conflict = function (sec, server) {
-    return App.modal('<h3>다른 곳에서 먼저 고쳤습니다</h3><div>\'' + esc(secName(sec)) + '\' 항목을 ' + esc(server.by || '다른 선생님') + '이(가) ' + App.fmtTime(server.upd) + '에 저장했습니다.<br>어느 내용을 남길까요?</div>' +
-      '<div class="acts"><button data-close="server">저장된 내용 불러오기</button><button class="pri" data-close="mine">내 내용으로 덮어쓰기</button></div>', { sticky: true }).then(function (v) {
-      if (v === 'mine') return App.call('save', { tk: S.tk, sid: X.subj.id, token: X.token, sec: sec, v: X.plan[sec], force: true, by: X.me }).then(function (r) { if (r.ok) X.ver[sec] = r.ver; });
-      X.plan[sec] = server.v; X.ver[sec] = server.ver; T.renderStep();
+  // [작업 마치기]: 서버 저장을 확인하고 닫아도 된다고 알려 준다
+  App.ACT.tFinish = function () {
+    var done = App.busy('서버에 저장하는 중…');
+    T.save().then(function () {
+      done();
+      if (!Object.keys(X.dirty).length && !X.syncFail) App.modal('<h3>저장을 마쳤습니다</h3><div>모든 내용이 서버에 저장되었습니다(' + App.fmtTime(X.lastSync || Date.now()) + ').<br>이제 창을 닫아도 됩니다. 다른 컴퓨터에서 열어도 이어서 쓸 수 있습니다.</div><div class="acts"><button data-close="home">과목 목록으로</button><button class="pri" data-close="ok">확인</button></div>').then(function (v) { if (v === 'home') App.ACT.goHome(); });
+      else App.alert('아직 서버에 저장하지 못한 내용이 있습니다(' + esc(String(X.syncFail || '대기')) + ').\n내용은 이 컴퓨터에 남아 있으니 인터넷 연결을 확인한 뒤 [저장]을 다시 눌러 주세요.\n이 컴퓨터에서 다시 열면 자동으로 서버에 올립니다.');
     });
+  };
+  // 과목 목록으로 나갈 때도 서버에 저장
+  var goHome0 = App.ACT.goHome;
+  App.ACT.goHome = function (el) { if (X && !X.readonly && Object.keys(X.dirty).length) { T.stash(); T.save(); } return goHome0(el); };
+  App.ACT.tSave = function () { T.save().then(function (ok) { if (ok && !Object.keys(X.dirty).length) App.toast('서버에 저장했습니다'); }); };
+  // 일정 시간 동안 다른 탭·창으로 가면(최소화 포함) 그때도 서버에 저장
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden' && X && !X.readonly) { T.stash(); if (Object.keys(X.dirty).length) T.save(); } });
+  window.addEventListener('pagehide', function () {
+    if (!X || X.readonly) return;
+    T.stash();
+    if (Object.keys(X.dirty).length && X.token) root.Api.beacon('saveMany', payload(Object.keys(X.dirty)));
+  });
+  // 이 컴퓨터에 남은 작업(서버에 못 올린 것)을 불러온 서버 내용과 합친다
+  T.mergeDraft = function () {
+    var d; try { d = JSON.parse(localStorage.getItem(draftKey()) || 'null'); } catch (e) { d = null; }
+    if (!d || !d.dirty || !Object.keys(d.dirty).length) return Promise.resolve();
+    var conf = {}, took = 0;
+    Object.keys(d.dirty).forEach(function (sec) {
+      if (d.plan[sec] == null) return;
+      var same = JSON.stringify(d.plan[sec]) === JSON.stringify(X.plan[sec]);
+      if (same) return;                                        // 이미 서버에 올라간 내용(닫을 때 보낸 것 등)
+      if ((d.ver[sec] || 0) === (X.ver[sec] || 0)) { X.plan[sec] = d.plan[sec]; X.dirty[sec] = 1; took++; } // 그 사이 서버는 그대로 → 이 컴퓨터 내용 사용
+      else conf[sec] = { v: X.plan[sec], ver: X.ver[sec], by: (X.status.by || '다른 선생님'), upd: X.status.updated || 0, mine: d.plan[sec] };
+    });
+    var ks = Object.keys(conf);
+    if (took) App.toast('이 컴퓨터에 남아 있던 작업 ' + took + '개 항목을 이어서 불러왔습니다');
+    if (!ks.length) { T.stash(); if (took) T.save(); return Promise.resolve(); }
+    // 충돌: 화면의 값을 이 컴퓨터 내용으로 두고, 서버 내용과 비교해 고르게 한다
+    var server = {};
+    ks.forEach(function (k) { server[k] = { v: X.plan[k], ver: X.ver[k], by: conf[k].by, upd: conf[k].upd }; X.plan[k] = conf[k].mine; X.dirty[k] = 1; });
+    return T.resolveConflicts(server, d.at);
   };
   function secName(sec) { return { head: '기본 정보', std0: '성취기준 준비', weeks: '교수·학습 운영 계획', purpose: '평가 목적·방향', levels: '성취기준·성취수준', eval: '평가 종류·수행평가', grading: '성취율·성취도', affective: '정의적 능력' }[sec] || sec; }
 
@@ -346,8 +452,8 @@
     });
   };
   // Ctrl+S 또는 저장 표시를 누르면 바로 저장
-  document.addEventListener('keydown', function (e) { if (X && !X.readonly && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); clearTimeout(saveTimer); T.save(); } });
-  document.addEventListener('click', function (e) { if (X && !X.readonly && e.target.id === 'saveTag') { clearTimeout(saveTimer); T.save(); } });
+  document.addEventListener('keydown', function (e) { if (X && !X.readonly && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); App.ACT.tSave(); } });
+  document.addEventListener('click', function (e) { if (X && !X.readonly && e.target.id === 'saveTag') App.ACT.tSave(); });
 
   /* ================= 0. 성취기준 준비 ================= */
   T.s0 = function () {
@@ -800,5 +906,6 @@
     App.Out.planBytes([{ subj: X.subj, plan: X.plan, std: X.std }]).then(function (b) { return root.HwpxPreview.render(root.JSZip, b, { title: X.subj.name }); })
       .then(function (html) { done(); App.preview(html, X.subj.name + ' 인쇄 미리보기'); }).catch(function (e) { done(); App.alert(esc(e.message)); });
   };
-  window.addEventListener('beforeunload', function (e) { if (X && Object.keys(X.dirty).length) { T.save(); e.preventDefault(); e.returnValue = ''; } });
+  // 서버에 아직 안 올라간 내용이 있을 때만 브라우저 기본 경고(문구·버튼은 브라우저가 정함)
+  window.addEventListener('beforeunload', function (e) { if (X && !X.readonly && (Object.keys(X.dirty).length || syncing)) { T.stash(); e.preventDefault(); e.returnValue = ''; } });
 })(window);

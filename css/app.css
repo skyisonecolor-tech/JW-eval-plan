@@ -97,3 +97,5 @@ table.t td.c,table.t th.c{text-align:center}
 .steps button.lock span:first-child::after { content: ' 🔒'; font-size: 11px; }
 .pick label.dis { opacity: .45; }
 .banner.info { background: #e8f0fb; border-color: #b9cdea; color: #1d3c6b; }
+.top h1 .ver { font-size: 11px; font-weight: 400; color: #8a877f; margin-left: 4px; vertical-align: middle; }
+#saveTag { cursor: pointer; }

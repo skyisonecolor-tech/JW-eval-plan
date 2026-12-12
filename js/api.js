@@ -35,7 +35,7 @@
   var LC = null;
   var NO_RETRY = { setup: 1, snapSave: 1, aSnapBulk: 1, snapRestore: 1, reset: 1, aReset: 1, aRestore: 1, changePw: 1, aChangePw: 1 };
   var ACT_NAME = { boot: '처음 불러오기', load: '계획서 불러오기', save: '자동 저장', submit: '제출', auth: '로그인', setup: '비밀번호 설정', adminLogin: '관리자 로그인',
-    aGet: '관리자 자료 읽기', aPut: '관리자 설정 저장', aAll: '모든 계획서 불러오기', getData: '자료 불러오기', snapList: '저장 기록 목록', snapSave: '저장 기록 남기기', snapRestore: '되돌리기', aSnapAll: '저장 기록 현황', aSnapBulk: '일괄 저장' };
+    aGet: '관리자 자료 읽기', aPut: '관리자 설정 저장', aAll: '모든 계획서 불러오기', getData: '자료 불러오기', snapList: '저장 기록 목록', snapSave: '저장 기록 남기기', snapRestore: '되돌리기', saveMany: '서버 저장', aSnapAll: '저장 기록 현황', aSnapBulk: '일괄 저장' };
   Api.call = function (action, data) {
     var req = Object.assign({ action: action }, data || {});
     if (Api.mode === 'local') {
@@ -55,6 +55,13 @@
         });
     }
     return attempt(1);
+  };
+  // 창을 닫는 순간 보내기: 응답을 기다리지 않는다(브라우저가 창을 닫은 뒤에도 전송을 마무리)
+  Api.beacon = function (action, data) {
+    var body = JSON.stringify(Object.assign({ action: action }, data || {}));
+    if (Api.mode === 'local') { LC = LC || localCore(); try { LC.handle(JSON.parse(body)); } catch (e) {} return true; }
+    if (body.length > 60000) return false; // keepalive 전송은 64KB 까지
+    try { fetch(URL, { method: 'POST', body: body, keepalive: true, mode: 'no-cors' }); return true; } catch (e) { return false; }
   };
   Api.resetLocal = function () {
     var del = []; for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k.indexOf('epc:') === 0) del.push(k); }
