@@ -245,28 +245,95 @@
   };
   C.stdText = function (std, code) { var s = (std.standards || []).filter(function (x) { return x.code === code; })[0]; return s ? '[' + s.code + '] ' + s.text : '[' + code + ']'; };
   // 붙여넣기(엑셀·한글 표) 해석: 탭 구분, 코드/성취기준/A~E
-  C.parsePastedStandards = function (text, scale) {
-    var rows = String(text || '').split(/\r?\n/).map(function (l) { return l.split('\t').map(function (c) { return c.trim(); }); }).filter(function (r) { return r.some(Boolean); });
-    var out = [], cur = null;
-    rows.forEach(function (r) {
-      var joined = r.join(' ');
-      var m = /\[?\s*(\d{1,2}[가-힣A-Za-zⅠⅡ\d]+[\d-]{2,}\d)\s*\]?/.exec(r[0] || '') || /\[\s*([^\]]+)\]/.exec(joined);
-      var lvM = /^([A-E])$/.exec(r[0] || '') || /^([A-E])$/.exec(r[1] || '');
-      if (m && !lvM) {
-        var rest = r.slice(1).filter(Boolean);
-        var text0 = (r[0] || '').replace(m[0], '').trim();
-        cur = { code: m[1].trim(), areaNo: 1, area: '', text: (text0 || rest.shift() || '').trim(), levels: {} };
-        out.push(cur);
+  /* ---------- 성취기준 표 붙여넣기 ----------
+   * 한글·엑셀·PDF 에서 복사한 성취기준 표를 읽는다.
+   *  · 세로형: [코드] 성취기준 | A | 문장  (수준마다 한 줄, 성취기준 칸은 세로 병합)
+   *  · 가로형: [코드] 성취기준 | A문장 | B문장 | … (머리글에 A B C D E)
+   *  · 수준 칸이 병합(예: A·B 한 칸)이면 첫 수준에만 문장을 넣고 나머지는 비워 둔다(출력 때 위 수준과 합쳐짐) */
+  var CODE_RE = /^\s*\[\s*([0-9]{1,2}[^\]\s]*?[0-9]{2}(?:-[0-9]{2}){1,2})\s*\]\s*/;
+  var CODE_RE2 = /^\s*([0-9]{1,2}[가-힣A-Za-zⅠⅡⅢⅣ]+[0-9]*(?:-[0-9]{2}){1,2})\s+/;
+  function codeOf(t) { var m = CODE_RE.exec(t) || CODE_RE2.exec(t); return m ? { code: m[1].replace(/\s+/g, ''), rest: t.slice(m[0].length).trim() } : null; }
+  function lvOf(t, scale) { var m = /^\s*([A-E])\s*(?:수준)?\s*$/.exec(t || ''); return m && scale.indexOf(m[1]) >= 0 ? m[1] : null; }
+  C.areaNoOf = function (code) { var m = /([0-9]{2})-[0-9]{2}$/.exec(code || ''); return m ? +m[1] : 1; };
+  // grid: [[{t, cont}]] — cont 는 위·왼쪽 병합으로 생긴 칸
+  C.parseStandardsGrid = function (grid, scale) {
+    var out = [], cur = null, wide = null;
+    grid.forEach(function (row) {
+      var cells = row.map(function (c) { return typeof c === 'string' ? { t: c.trim(), cont: !c.trim() } : { t: String(c.t || '').trim(), cont: !!c.cont || !String(c.t || '').trim() }; });
+      // 가로형 머리글(A B C D E)
+      var lvCols = {}; cells.forEach(function (c, i) { var L = !c.cont && lvOf(c.t, scale); if (L) lvCols[L] = i; });
+      if (Object.keys(lvCols).length >= 3 && !cells.some(function (c) { return codeOf(c.t); })) { wide = lvCols; return; }
+      var ci = -1, cd = null;
+      cells.some(function (c, i) { if (!c.cont) { var x = codeOf(c.t); if (x) { ci = i; cd = x; return true; } } return false; });
+      if (cd) { cur = { code: cd.code, areaNo: C.areaNoOf(cd.code), area: '', text: cd.rest, levels: {} }; out.push(cur); }
+      if (!cur) return;
+      if (wide && cd) {
+        var cols = Object.keys(wide).map(function (k) { return wide[k]; });
+        if (!cur.text) { var tx = cells.filter(function (c, i) { return i > ci && !c.cont && cols.indexOf(i) < 0; })[0]; if (tx) cur.text = tx.t; }
+        scale.forEach(function (L) { var c = cells[wide[L]]; cur.levels[L] = c && !c.cont ? c.t : ''; }); return;
+      }
+      // 세로형: 수준 글자 칸 + 바로 다음 칸
+      var li = -1, L = null;
+      cells.some(function (c, i) { if (i !== ci) { var x = lvOf(c.t, scale); if (x) { li = i; L = x; return true; } } return false; });
+      if (L) { var tc = cells[li + 1]; cur.levels[L] = tc && !tc.cont ? tc.t : ''; return; }
+      // 머리글 없이 한 줄에 [코드] 성취기준 | A문장 | B문장 | … 인 경우
+      if (cd) {
+        var rest = cells.slice(ci + 1).filter(function (c) { return !c.cont; }).map(function (c) { return c.t; });
+        if (!cur.text && rest.length) cur.text = rest.shift();
         if (rest.length >= scale.length) scale.forEach(function (L, i) { cur.levels[L] = rest[i]; });
-        else if (rest.length >= 2 && /^[A-E]$/.test(rest[0])) cur.levels[rest[0]] = rest[1];
-      } else if (cur && lvM) {
-        var cells = r.filter(Boolean), li = cells.indexOf(lvM[1]);
-        cur.levels[lvM[1]] = cells.slice(li + 1).join(' ');
-      } else if (cur && r.filter(Boolean).length === 1 && !Object.keys(cur.levels).length) {
-        cur.text += ' ' + r.filter(Boolean)[0];
       }
     });
+    return out.filter(function (s) { return s.text || Object.keys(s.levels).some(function (L) { return s.levels[L]; }); });
+  };
+  // 칸마다 한 줄씩 나온 글(PDF·한글 일반 텍스트): [코드] 문장 / A / 문장 / B / 문장 …, 병합이면 A / B / 문장
+  C.parseStandardsLines = function (text, scale) {
+    var out = [], cur = null, pend = [], last = null;
+    String(text || '').split(/\r?\n/).map(function (l) { return l.replace(/\t+/g, ' ').trim(); }).filter(Boolean).forEach(function (l) {
+      var cd = codeOf(l);
+      if (cd) { cur = { code: cd.code, areaNo: C.areaNoOf(cd.code), area: '', text: cd.rest, levels: {} }; out.push(cur); pend = []; last = 'std'; return; }
+      if (!cur) return;
+      var L = lvOf(l, scale);
+      if (L) { pend.push(L); cur.levels[L] = ''; last = null; return; }
+      var m = /^([A-E])[\s.:)]+(.+)$/.exec(l); // "A 문장" 한 줄
+      if (m && scale.indexOf(m[1]) >= 0 && !pend.length) { cur.levels[m[1]] = m[2].trim(); last = m[1]; return; }
+      if (pend.length) { cur.levels[pend[0]] = l; last = pend[0]; pend = []; return; }
+      if (last === 'std') cur.text = (cur.text + ' ' + l).trim();
+      else if (last) cur.levels[last] = (cur.levels[last] + ' ' + l).trim();
+    });
     return out;
+  };
+  // HTML(한글·엑셀·웹 복사)의 표 → 병합을 펼친 grid
+  C.htmlTablesToGrids = function (html, DP) {
+    var doc = new (DP || (typeof DOMParser !== 'undefined' ? DOMParser : null))().parseFromString(String(html || ''), 'text/html'), grids = [];
+    Array.prototype.forEach.call(doc.querySelectorAll('table'), function (tb) {
+      if (tb.querySelector('table')) return; // 바깥 틀 표는 건너뜀(안쪽 표를 따로 읽음)
+      var grid = [], trs = tb.querySelectorAll('tr');
+      Array.prototype.forEach.call(trs, function (tr, r) {
+        grid[r] = grid[r] || []; var c = 0;
+        Array.prototype.forEach.call(tr.children, function (td) {
+          if (!/^T[DH]$/i.test(td.tagName)) return;
+          while (grid[r][c]) c++;
+          var ps = td.querySelectorAll('p'), t = ps.length ? Array.prototype.map.call(ps, function (p) { return p.textContent; }).join(' ') : td.textContent;
+          t = t.replace(/[\s ]+/g, ' ').trim();
+          var rs = Math.max(1, +td.getAttribute('rowspan') || 1), cs = Math.max(1, +td.getAttribute('colspan') || 1);
+          for (var i = 0; i < rs; i++) for (var j = 0; j < cs; j++) { grid[r + i] = grid[r + i] || []; grid[r + i][c + j] = { t: t, cont: i > 0 || j > 0 }; }
+          c += cs;
+        });
+      });
+      grids.push(grid.map(function (row) { return Array.prototype.slice.call(row).map(function (x) { return x || { t: '', cont: true }; }); }));
+    });
+    return grids;
+  };
+  function score(list) { var n = 0; list.forEach(function (s) { n += 2 + Object.keys(s.levels).filter(function (L) { return s.levels[L]; }).length; }); return n; }
+  // 붙여넣은 내용 하나로 가장 잘 읽히는 방법을 고른다. src: 글자 또는 {text, html}
+  C.parsePastedStandards = function (src, scale, DP) {
+    var text = typeof src === 'string' ? src : (src.text || ''), html = typeof src === 'string' ? '' : (src.html || '');
+    var cands = [];
+    if (html && /<table/i.test(html)) { try { var all = []; C.htmlTablesToGrids(html, DP).forEach(function (g) { all = all.concat(C.parseStandardsGrid(g, scale)); }); cands.push(all); } catch (e) {} }
+    if (/\t/.test(text)) cands.push(C.parseStandardsGrid(String(text).split(/\r?\n/).map(function (l) { return l.split('\t'); }), scale));
+    cands.push(C.parseStandardsLines(text, scale));
+    var best = cands[0]; cands.forEach(function (c) { if (score(c) > score(best)) best = c; });
+    return best || [];
   };
 
   /* ======================= 수업 주차 관련 ======================= */

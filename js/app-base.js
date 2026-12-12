@@ -30,7 +30,7 @@
     return (loaded[src] = new Promise(function (res, rej) { var s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = function () { rej(new Error(src + ' 를 불러오지 못했습니다')); }; document.head.appendChild(s); }));
   };
   var jcache = {};
-  App.VERSION = '1.2'; // 화면 파일 버전(바뀌면 브라우저가 새 자료·양식을 받음)
+  App.VERSION = '1.3'; // 화면 파일 버전(바뀌면 브라우저가 새 자료·양식을 받음)
   function vq(url) { return url + (url.indexOf('?') < 0 ? '?' : '&') + 'v=' + App.VERSION; }
   App.getJSON = function (url) { if (!jcache[url]) jcache[url] = fetch(vq(url)).then(function (r) { if (!r.ok) throw new Error(url + ' ' + r.status); return r.json(); }); return jcache[url]; };
   App.getBin = function (url) { if (!jcache['b:' + url]) jcache['b:' + url] = fetch(vq(url)).then(function (r) { if (!r.ok) throw new Error(url + ' ' + r.status); return r.arrayBuffer(); }); return jcache['b:' + url]; };

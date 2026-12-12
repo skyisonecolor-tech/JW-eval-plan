@@ -482,26 +482,40 @@
   App.ACT.s0delArea = function (el) { X.plan.std0.areas.splice(+el.dataset.i, 1); T.dirty('std0'); T.renderStep(); };
   App.ACT.s0add = function () { X.plan.std0.standards.push({ code: '', areaNo: (X.plan.std0.areas[0] || { no: 1 }).no, text: '', levels: {} }); T.dirty('std0'); T.renderStep(); };
   App.ACT.s0del = function (el) { App.confirm('이 성취기준을 지울까요?').then(function (ok) { if (ok) { X.plan.std0.standards.splice(+el.dataset.i, 1); T.dirty('std0'); T.renderStep(); } }); };
-  // 붙여넣기 창: 닫힐 때 내용이 사라지므로 collect 로 다시 구현
+  // 표 붙여넣기: 한글·엑셀에서 복사하면 표 모양(HTML)을 그대로 읽어 병합 칸까지 맞춘다
   App.ACT.s0paste = function () {
-    var sc = X.plan.std0.scale || ['A', 'B', 'C', 'D', 'E'];
-    App.modal('<h3>표 붙여넣기</h3><div class="note">한글·엑셀·PDF의 성취기준 표를 그대로 복사해 붙이세요. 한 줄에 [코드] 성취기준 + ' + sc.join('·') + ' 칸이 있거나, 성취기준 줄 아래에 수준(A, B…) 줄이 이어지는 형식을 읽습니다.</div><textarea id="pt" style="min-height:220px"></textarea><div id="pv" class="tw" style="margin-top:8px"></div>' +
+    var sc = X.plan.std0.scale || ['A', 'B', 'C', 'D', 'E'], htmlSrc = '';
+    var parse = function (bg) { return C.parsePastedStandards({ text: bg.querySelector('#pt').value, html: htmlSrc }, sc); };
+    var preview = function (bg) {
+      var r = parse(bg);
+      bg.querySelector('#pv').innerHTML = r.length ? '<div class="note" style="margin-bottom:4px">' + r.length + '개 인식' + (htmlSrc ? ' (표 모양 그대로 읽음)' : '') + ' · 빈칸은 위 수준과 합쳐 출력됩니다(병합 칸)</div><table class="t"><tr><th>코드</th><th class="c">영역</th><th>성취기준</th>' + sc.map(function (L) { return '<th class="c">' + L + '</th>'; }).join('') + '</tr>' +
+        r.map(function (s) { return '<tr><td style="white-space:nowrap">' + esc(s.code) + '</td><td class="c">' + s.areaNo + '</td><td>' + esc(s.text.slice(0, 50)) + (s.text.length > 50 ? '…' : '') + '</td>' + sc.map(function (L) { var t = (s.levels[L] || '').trim(); return '<td class="c" title="' + esc(t) + '">' + (t ? '○' : '<span style="color:#8a877f">병합</span>') + '</td>'; }).join('') + '</tr>'; }).join('') + '</table>' : '<div class="note">인식된 성취기준이 없습니다. [코드]가 들어 있는 표인지 확인하세요.</div>';
+    };
+    App.modal('<h3>성취기준 표 붙여넣기</h3><div class="note">교육과정 문서(한글·PDF)나 엑셀에서 성취기준 표를 <b>머리글째 통째로 복사</b>해 아래 칸에 붙이세요(Ctrl+V).<br>' +
+      '· 성취기준 칸이 세로로 병합되고 수준(' + sc.join('·') + ')마다 한 줄인 표, 수준이 가로로 늘어선 표 모두 읽습니다.<br>· 수준 칸이 병합된 경우(예: A·B 한 칸) 첫 수준에만 문장이 들어가고 나머지는 위 수준과 합쳐 출력됩니다.</div>' +
+      '<textarea id="pt" style="min-height:180px" placeholder="여기에 붙여넣기"></textarea><div id="pv" class="tw" style="margin-top:8px;max-height:40vh;overflow:auto"></div>' +
       '<div class="row" style="margin-top:8px"><label><input type="radio" name="md" value="add" checked> 뒤에 추가</label><label><input type="radio" name="md" value="rep"> 모두 바꾸기</label></div>' +
       '<div class="acts"><button data-close="cancel">취소</button><button class="pri" data-close="ok">넣기</button></div>', {
       wide: true,
-      collect: function (bg) { return { list: C.parsePastedStandards(bg.querySelector('#pt').value, sc), mode: bg.querySelector('input[name=md]:checked').value }; },
+      collect: function (bg) { return { list: parse(bg), mode: bg.querySelector('input[name=md]:checked').value }; },
       onOpen: function (bg) {
-        bg.querySelector('#pt').addEventListener('input', function () {
-          var r = C.parsePastedStandards(this.value, sc);
-          bg.querySelector('#pv').innerHTML = r.length ? '<table class="t"><tr><th>코드</th><th>성취기준</th>' + sc.map(function (L) { return '<th class="c">' + L + '</th>'; }).join('') + '</tr>' + r.map(function (s) { return '<tr><td>' + esc(s.code) + '</td><td>' + esc(s.text.slice(0, 60)) + '</td>' + sc.map(function (L) { return '<td class="c">' + ((s.levels[L] || '').trim() ? '○' : '<span style="color:#b3261e">빈칸</span>') + '</td>'; }).join('') + '</tr>'; }).join('') + '</table><div class="note">' + r.length + '개 인식</div>' : '<div class="note">인식된 성취기준이 없습니다.</div>';
+        var ta = bg.querySelector('#pt');
+        ta.addEventListener('paste', function (e) {
+          var cd = e.clipboardData; if (!cd) return;
+          var h = cd.getData('text/html') || '';
+          htmlSrc = /<table/i.test(h) ? h : '';
+          setTimeout(function () { preview(bg); }, 0);
         });
+        ta.addEventListener('input', function (e) { if (e.inputType !== 'insertFromPaste') htmlSrc = ''; preview(bg); });
       }
     }).then(function (v) {
       if (!v || !v.list.length) return;
-      var areaNo = (X.plan.std0.areas[0] || { no: 1 }).no;
-      v.list.forEach(function (s) { s.areaNo = areaNo; });
-      X.plan.std0.standards = v.mode === 'rep' ? v.list : X.plan.std0.standards.concat(v.list);
-      T.dirty('std0'); T.renderStep(); App.toast(v.list.length + '개를 넣었습니다. 영역과 내용을 확인하세요.');
+      var s0 = X.plan.std0, have = {};
+      (s0.areas || []).forEach(function (a) { have[a.no] = 1; });
+      v.list.forEach(function (s) { if (!have[s.areaNo]) { (s0.areas = s0.areas || []).push({ no: s.areaNo, title: '' }); have[s.areaNo] = 1; } });
+      s0.areas = s0.areas.filter(function (a) { return a.title || v.list.some(function (s) { return s.areaNo === a.no; }) || (v.mode === 'add' && s0.standards.some(function (s) { return +s.areaNo === a.no; })); }).sort(function (x, y) { return x.no - y.no; });
+      s0.standards = v.mode === 'rep' ? v.list : s0.standards.concat(v.list);
+      T.dirty('std0'); T.renderStep(); App.toast(v.list.length + '개를 넣었습니다. 영역 제목과 내용을 확인하세요.');
     });
   };
   App.ACT.s0tpl = function () {
