@@ -153,6 +153,7 @@
       chain = chain.then(function () {
         return App.call('save', { tk: S.tk, sid: X.subj.id, token: X.token, sec: sec, v: X.plan[sec], baseVer: X.ver[sec] || 0, warn: w, msgs: msgs, teachers: (X.plan.head || {}).teachers, by: X.me }, true).then(function (r) {
           if (!r.ok) { fail = r.code || 'ERR'; X.dirty[sec] = 1; if (r.code === 'AUTH') { sessionStorage.removeItem('tok:' + S.tk + ':' + X.subj.id); App.alert('로그인이 만료되었습니다. 과목을 다시 열어 주세요.'); } return; }
+          if (r.conflict && JSON.stringify(r.server.v) === JSON.stringify(X.plan[sec])) { X.ver[sec] = r.server.ver; return; }
           if (r.conflict) return T.conflict(sec, r.server);
           X.ver[sec] = r.ver;
           var st = S.status[X.subj.id] = S.status[X.subj.id] || {}; st.state = r.state; st.warn = w;

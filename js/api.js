@@ -33,15 +33,28 @@
     return root.ServerCore.create(store, env);
   }
   var LC = null;
+  var NO_RETRY = { setup: 1, snapSave: 1, aSnapBulk: 1, snapRestore: 1, reset: 1, aReset: 1, aRestore: 1, changePw: 1, aChangePw: 1 };
+  var ACT_NAME = { boot: '처음 불러오기', load: '계획서 불러오기', save: '자동 저장', submit: '제출', auth: '로그인', setup: '비밀번호 설정', adminLogin: '관리자 로그인',
+    aGet: '관리자 자료 읽기', aPut: '관리자 설정 저장', aAll: '모든 계획서 불러오기', getData: '자료 불러오기', snapList: '저장 기록 목록', snapSave: '저장 기록 남기기', snapRestore: '되돌리기', aSnapAll: '저장 기록 현황', aSnapBulk: '일괄 저장' };
   Api.call = function (action, data) {
     var req = Object.assign({ action: action }, data || {});
     if (Api.mode === 'local') {
       LC = LC || localCore();
       return new Promise(function (res) { setTimeout(function () { res(LC.handle(JSON.parse(JSON.stringify(req)))); }, 30); });
     }
-    return fetch(URL, { method: 'POST', body: JSON.stringify(req) }) // text/plain → 사전 요청 없이 Apps Script 호출
-      .then(function (r) { if (!r.ok) throw new Error('서버 응답 ' + r.status); return r.json(); })
-      .catch(function (e) { return { ok: false, error: '서버에 연결하지 못했습니다: ' + e.message, code: 'NET' }; });
+    // 연결이 잠깐 끊긴 경우 두 번까지 다시 보낸다(되풀이하면 안 되는 요청은 제외)
+    var tries = NO_RETRY[action] ? 1 : 3, body = JSON.stringify(req);
+    function attempt(n) {
+      return fetch(URL, { method: 'POST', body: body, redirect: 'follow' }) // text/plain → 사전 요청 없이 Apps Script 호출
+        .then(function (r) { if (!r.ok) throw new Error('서버 응답 ' + r.status); return r.text(); })
+        .then(function (t) { try { return JSON.parse(t); } catch (e) { throw new Error('서버가 JSON 이 아닌 응답을 보냄'); } })
+        .catch(function (e) {
+          if (n < tries) return new Promise(function (res) { setTimeout(res, 700 * n * n); }).then(function () { return attempt(n + 1); });
+          return { ok: false, code: 'NET', error: '서버에 연결하지 못했습니다(' + (ACT_NAME[action] || action) + ').\n' +
+            '· 인터넷 연결을 확인하고 잠시 뒤 다시 해 보세요.\n· 계속되면 Apps Script 편집기 왼쪽 [실행] 메뉴에서 이 시각의 doPost 오류를 확인하세요.\n(' + e.message + ')' };
+        });
+    }
+    return attempt(1);
   };
   Api.resetLocal = function () {
     var del = []; for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k.indexOf('epc:') === 0) del.push(k); }
