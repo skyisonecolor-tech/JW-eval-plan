@@ -1,0 +1,3336 @@
+{
+"baseYear": 2027,
+"note": "2027 기준 3개 학년 교육과정 편제(이미지)를 옮김. 학년=2027학년도 기준 학년",
+"rows": [
+{
+"cohortGrade": 1,
+"term": "1-1",
+"subject": "공통국어1",
+"credits": 4,
+"kind": "공통",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "1-1",
+"subject": "공통수학1",
+"credits": 4,
+"kind": "공통",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "1-1",
+"subject": "공통영어1",
+"credits": 4,
+"kind": "공통",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "1-1",
+"subject": "한국사1",
+"credits": 3,
+"kind": "공통",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "1-1",
+"subject": "통합사회1",
+"credits": 4,
+"kind": "공통",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "1-1",
+"subject": "통합과학1",
+"credits": 4,
+"kind": "공통",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "1-1",
+"subject": "과학탐구실험1",
+"credits": 1,
+"kind": "공통",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "1-1",
+"subject": "체육1",
+"credits": 2,
+"kind": "공통",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "1-1",
+"subject": "정보",
+"credits": 3,
+"kind": "공통",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "1-2",
+"subject": "공통국어2",
+"credits": 4,
+"kind": "공통",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "1-2",
+"subject": "공통수학2",
+"credits": 4,
+"kind": "공통",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "1-2",
+"subject": "공통영어2",
+"credits": 4,
+"kind": "공통",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "1-2",
+"subject": "한국사2",
+"credits": 3,
+"kind": "공통",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "1-2",
+"subject": "통합사회2",
+"credits": 4,
+"kind": "공통",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "1-2",
+"subject": "통합과학2",
+"credits": 4,
+"kind": "공통",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "1-2",
+"subject": "과학탐구실험2",
+"credits": 1,
+"kind": "공통",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "1-2",
+"subject": "체육2",
+"credits": 2,
+"kind": "공통",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "1-2",
+"subject": "인공지능 기초",
+"credits": 3,
+"kind": "공통",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "2-1",
+"subject": "문학",
+"credits": 4,
+"kind": "학교지정",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "2-1",
+"subject": "대수",
+"credits": 4,
+"kind": "학교지정",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "2-1",
+"subject": "영어Ⅰ",
+"credits": 4,
+"kind": "학교지정",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "2-1",
+"subject": "운동과 건강",
+"credits": 2,
+"kind": "학교지정",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "2-1",
+"subject": "음악",
+"credits": 3,
+"kind": "학교지정",
+"area": "예술",
+"group": "음악↔미술",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "2-1",
+"subject": "미술",
+"credits": 3,
+"kind": "학교지정",
+"area": "예술",
+"group": "음악↔미술",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "2-1",
+"subject": "일본어",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택4",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "2-1",
+"subject": "중국어",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택4",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "2-1",
+"subject": "언어생활과 한자",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택4",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "2-1",
+"subject": "데이터 과학",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택4",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "2-1",
+"subject": "기하",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택4",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "2-1",
+"subject": "물리학",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택4",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "2-1",
+"subject": "화학",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택4",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "2-1",
+"subject": "생명과학",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택4",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "2-1",
+"subject": "지구과학",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택4",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "2-1",
+"subject": "세계시민과 지리",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택4",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "2-1",
+"subject": "세계사",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택4",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "2-1",
+"subject": "사회와 문화",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택4",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "2-1",
+"subject": "현대사회와 윤리",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택4",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "2-1",
+"subject": "사회문제 탐구",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택4",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "2-2",
+"subject": "화법과 언어",
+"credits": 4,
+"kind": "학교지정",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "2-2",
+"subject": "미적분Ⅰ",
+"credits": 4,
+"kind": "학교지정",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "2-2",
+"subject": "영어Ⅱ",
+"credits": 4,
+"kind": "학교지정",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "2-2",
+"subject": "스포츠 생활1",
+"credits": 2,
+"kind": "학교지정",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "2-2",
+"subject": "미술",
+"credits": 3,
+"kind": "학교지정",
+"area": "예술",
+"group": "미술↔음악",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "2-2",
+"subject": "음악",
+"credits": 3,
+"kind": "학교지정",
+"area": "예술",
+"group": "미술↔음악",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "2-2",
+"subject": "일본어 회화",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택4",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "2-2",
+"subject": "중국어 회화",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택4",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "2-2",
+"subject": "한문",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택4",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "2-2",
+"subject": "정보 과학",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택4",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "2-2",
+"subject": "인공지능 수학",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택4",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "2-2",
+"subject": "전자기와 양자",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택4",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "2-2",
+"subject": "화학 반응의 세계",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택4",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "2-2",
+"subject": "세포와 물질대사",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택4",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "2-2",
+"subject": "지구시스템과학",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택4",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "2-2",
+"subject": "도시의 미래 탐구",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택4",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "2-2",
+"subject": "동아시아 역사 기행",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택4",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "2-2",
+"subject": "법과 사회",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택4",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "2-2",
+"subject": "윤리와 사상",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택4",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "2-2",
+"subject": "사회문제 탐구",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택4",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "3-1",
+"subject": "독서와 작문",
+"credits": 3,
+"kind": "학교지정",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "3-1",
+"subject": "확률과 통계",
+"credits": 3,
+"kind": "학교지정",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "3-1",
+"subject": "영어 독해와 작문",
+"credits": 3,
+"kind": "학교지정",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "3-1",
+"subject": "스포츠 문화",
+"credits": 1,
+"kind": "학교지정",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "3-1",
+"subject": "미술 창작",
+"credits": 2,
+"kind": "개별선택",
+"area": "예술",
+"group": "택1(예술)",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "3-1",
+"subject": "음악 연주와 창작",
+"credits": 2,
+"kind": "개별선택",
+"area": "예술",
+"group": "택1(예술)",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "3-1",
+"subject": "일본 문화",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "3-1",
+"subject": "중국 문화",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "3-1",
+"subject": "생활과 한문",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "3-1",
+"subject": "프로그래밍",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "3-1",
+"subject": "미적분Ⅱ",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "3-1",
+"subject": "미디어 영어",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "3-1",
+"subject": "문학과 영상",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "3-1",
+"subject": "역학과 에너지",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "3-1",
+"subject": "물질과 에너지",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "3-1",
+"subject": "생물의 유전",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "3-1",
+"subject": "행성우주과학",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "3-1",
+"subject": "역사로 탐구하는 현대 세계",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "3-1",
+"subject": "경제",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "3-1",
+"subject": "인문학과 윤리",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "3-1",
+"subject": "한국지리 탐구",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "3-1",
+"subject": "기초 체육 전공 실기",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "3-1",
+"subject": "인간과 심리",
+"credits": 2,
+"kind": "개별선택",
+"area": "교양",
+"group": "택1(교양)",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "3-1",
+"subject": "생태와 환경",
+"credits": 2,
+"kind": "개별선택",
+"area": "교양",
+"group": "택1(교양)",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "3-1",
+"subject": "교육의 이해",
+"credits": 2,
+"kind": "개별선택",
+"area": "교양",
+"group": "택1(교양)",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "3-1",
+"subject": "논술",
+"credits": 2,
+"kind": "개별선택",
+"area": "교양",
+"group": "택1(교양)",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "3-2",
+"subject": "주제 탐구 독서",
+"credits": 3,
+"kind": "학교지정",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "3-2",
+"subject": "수학과제 탐구",
+"credits": 3,
+"kind": "학교지정",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "3-2",
+"subject": "심화 영어",
+"credits": 3,
+"kind": "학교지정",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "3-2",
+"subject": "스포츠 과학",
+"credits": 1,
+"kind": "학교지정",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "3-2",
+"subject": "미술 감상과 비평",
+"credits": 2,
+"kind": "개별선택",
+"area": "예술",
+"group": "택1(예술)",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "3-2",
+"subject": "음악 감상과 비평",
+"credits": 2,
+"kind": "개별선택",
+"area": "예술",
+"group": "택1(예술)",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "3-2",
+"subject": "심화 일본어",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "3-2",
+"subject": "심화 중국어",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "3-2",
+"subject": "한문 고전 읽기",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "3-2",
+"subject": "소프트웨어와 생활",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "3-2",
+"subject": "수학과 문화",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "3-2",
+"subject": "영미 문학 읽기",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "3-2",
+"subject": "매체 의사소통",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "3-2",
+"subject": "과학의 역사와 문화",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "3-2",
+"subject": "기후변화와 환경생태",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "3-2",
+"subject": "융합과학 탐구",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "3-2",
+"subject": "문화로 보는 한국사",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "3-2",
+"subject": "금융과 경제생활",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "3-2",
+"subject": "윤리문제 탐구",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "3-2",
+"subject": "여행지리",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "3-2",
+"subject": "심화 체육 전공 실기",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "3-2",
+"subject": "인간과 심리",
+"credits": 2,
+"kind": "개별선택",
+"area": "교양",
+"group": "택1(교양)",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "3-2",
+"subject": "생태와 환경",
+"credits": 2,
+"kind": "개별선택",
+"area": "교양",
+"group": "택1(교양)",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "3-2",
+"subject": "교육의 이해",
+"credits": 2,
+"kind": "개별선택",
+"area": "교양",
+"group": "택1(교양)",
+"open": true
+},
+{
+"cohortGrade": 1,
+"term": "3-2",
+"subject": "논술",
+"credits": 2,
+"kind": "개별선택",
+"area": "교양",
+"group": "택1(교양)",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "1-1",
+"subject": "공통국어1",
+"credits": 4,
+"kind": "공통",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "1-1",
+"subject": "공통수학1",
+"credits": 4,
+"kind": "공통",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "1-1",
+"subject": "공통영어1",
+"credits": 4,
+"kind": "공통",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "1-1",
+"subject": "한국사1",
+"credits": 3,
+"kind": "공통",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "1-1",
+"subject": "통합사회1",
+"credits": 4,
+"kind": "공통",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "1-1",
+"subject": "통합과학1",
+"credits": 4,
+"kind": "공통",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "1-1",
+"subject": "과학탐구실험1",
+"credits": 1,
+"kind": "공통",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "1-1",
+"subject": "체육1",
+"credits": 2,
+"kind": "공통",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "1-1",
+"subject": "정보",
+"credits": 3,
+"kind": "공통",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "1-2",
+"subject": "공통국어2",
+"credits": 4,
+"kind": "공통",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "1-2",
+"subject": "공통수학2",
+"credits": 4,
+"kind": "공통",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "1-2",
+"subject": "공통영어2",
+"credits": 4,
+"kind": "공통",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "1-2",
+"subject": "한국사2",
+"credits": 3,
+"kind": "공통",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "1-2",
+"subject": "통합사회2",
+"credits": 4,
+"kind": "공통",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "1-2",
+"subject": "통합과학2",
+"credits": 4,
+"kind": "공통",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "1-2",
+"subject": "과학탐구실험2",
+"credits": 1,
+"kind": "공통",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "1-2",
+"subject": "체육2",
+"credits": 2,
+"kind": "공통",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "1-2",
+"subject": "인공지능 기초",
+"credits": 3,
+"kind": "공통",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "2-1",
+"subject": "문학",
+"credits": 4,
+"kind": "학교지정",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "2-1",
+"subject": "대수",
+"credits": 4,
+"kind": "학교지정",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "2-1",
+"subject": "영어Ⅰ",
+"credits": 4,
+"kind": "학교지정",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "2-1",
+"subject": "운동과 건강",
+"credits": 2,
+"kind": "학교지정",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "2-1",
+"subject": "음악",
+"credits": 3,
+"kind": "학교지정",
+"area": "예술",
+"group": "음악↔미술",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "2-1",
+"subject": "미술",
+"credits": 3,
+"kind": "학교지정",
+"area": "예술",
+"group": "음악↔미술",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "2-1",
+"subject": "일본어",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택4",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "2-1",
+"subject": "중국어",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택4",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "2-1",
+"subject": "언어생활과 한자",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택4",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "2-1",
+"subject": "데이터 과학",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택4",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "2-1",
+"subject": "기하",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택4",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "2-1",
+"subject": "물리학",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택4",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "2-1",
+"subject": "화학",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택4",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "2-1",
+"subject": "생명과학",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택4",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "2-1",
+"subject": "지구과학",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택4",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "2-1",
+"subject": "세계시민과 지리",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택4",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "2-1",
+"subject": "세계사",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택4",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "2-1",
+"subject": "사회와 문화",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택4",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "2-1",
+"subject": "현대사회와 윤리",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택4",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "2-1",
+"subject": "사회문제 탐구",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택4",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "2-2",
+"subject": "화법과 언어",
+"credits": 4,
+"kind": "학교지정",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "2-2",
+"subject": "미적분Ⅰ",
+"credits": 4,
+"kind": "학교지정",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "2-2",
+"subject": "영어Ⅱ",
+"credits": 4,
+"kind": "학교지정",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "2-2",
+"subject": "스포츠 생활1",
+"credits": 2,
+"kind": "학교지정",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "2-2",
+"subject": "미술",
+"credits": 3,
+"kind": "학교지정",
+"area": "예술",
+"group": "미술↔음악",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "2-2",
+"subject": "음악",
+"credits": 3,
+"kind": "학교지정",
+"area": "예술",
+"group": "미술↔음악",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "2-2",
+"subject": "심화 일본어",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택4",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "2-2",
+"subject": "심화 중국어",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택4",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "2-2",
+"subject": "한문",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택4",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "2-2",
+"subject": "정보 과학",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택4",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "2-2",
+"subject": "인공지능 수학",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택4",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "2-2",
+"subject": "전자기와 양자",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택4",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "2-2",
+"subject": "화학 반응의 세계",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택4",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "2-2",
+"subject": "세포와 물질대사",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택4",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "2-2",
+"subject": "지구시스템과학",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택4",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "2-2",
+"subject": "도시의 미래 탐구",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택4",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "2-2",
+"subject": "동아시아 역사 기행",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택4",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "2-2",
+"subject": "법과 사회",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택4",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "2-2",
+"subject": "윤리와 사상",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택4",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "2-2",
+"subject": "사회문제 탐구",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택4",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "3-1",
+"subject": "독서와 작문",
+"credits": 3,
+"kind": "학교지정",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "3-1",
+"subject": "확률과 통계",
+"credits": 3,
+"kind": "학교지정",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "3-1",
+"subject": "영어 독해와 작문",
+"credits": 3,
+"kind": "학교지정",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "3-1",
+"subject": "스포츠 문화",
+"credits": 1,
+"kind": "학교지정",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "3-1",
+"subject": "미술 창작",
+"credits": 2,
+"kind": "개별선택",
+"area": "예술",
+"group": "택1(예술)",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "3-1",
+"subject": "음악 연주와 창작",
+"credits": 2,
+"kind": "개별선택",
+"area": "예술",
+"group": "택1(예술)",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "3-1",
+"subject": "일본어 회화",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "3-1",
+"subject": "중국어 회화",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "3-1",
+"subject": "생활과 한문",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "3-1",
+"subject": "프로그래밍",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "3-1",
+"subject": "인공지능과 미래사회",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": false
+},
+{
+"cohortGrade": 2,
+"term": "3-1",
+"subject": "미적분Ⅱ",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "3-1",
+"subject": "미디어 영어",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "3-1",
+"subject": "문학과 영상",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "3-1",
+"subject": "역학과 에너지",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "3-1",
+"subject": "물질과 에너지",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "3-1",
+"subject": "생물의 유전",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "3-1",
+"subject": "행성우주과학",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "3-1",
+"subject": "역사로 탐구하는 현대 세계",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "3-1",
+"subject": "경제",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "3-1",
+"subject": "인문학과 윤리",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "3-1",
+"subject": "한국지리 탐구",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "3-1",
+"subject": "기초 체육 전공 실기",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "3-1",
+"subject": "인간과 심리",
+"credits": 2,
+"kind": "개별선택",
+"area": "교양",
+"group": "택1(교양)",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "3-1",
+"subject": "생태와 환경",
+"credits": 2,
+"kind": "개별선택",
+"area": "교양",
+"group": "택1(교양)",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "3-1",
+"subject": "교육의 이해",
+"credits": 2,
+"kind": "개별선택",
+"area": "교양",
+"group": "택1(교양)",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "3-1",
+"subject": "논술",
+"credits": 2,
+"kind": "개별선택",
+"area": "교양",
+"group": "택1(교양)",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "3-2",
+"subject": "주제 탐구 독서",
+"credits": 3,
+"kind": "학교지정",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "3-2",
+"subject": "수학과제 탐구",
+"credits": 3,
+"kind": "학교지정",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "3-2",
+"subject": "심화 영어",
+"credits": 3,
+"kind": "학교지정",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "3-2",
+"subject": "스포츠 과학",
+"credits": 1,
+"kind": "학교지정",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "3-2",
+"subject": "미술 감상과 비평",
+"credits": 2,
+"kind": "개별선택",
+"area": "예술",
+"group": "택1(예술)",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "3-2",
+"subject": "음악 감상과 비평",
+"credits": 2,
+"kind": "개별선택",
+"area": "예술",
+"group": "택1(예술)",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "3-2",
+"subject": "일본 문화",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "3-2",
+"subject": "중국 문화",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "3-2",
+"subject": "한문 고전 읽기",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "3-2",
+"subject": "소프트웨어와 생활",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "3-2",
+"subject": "정보과제 연구",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": false
+},
+{
+"cohortGrade": 2,
+"term": "3-2",
+"subject": "수학과 문화",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "3-2",
+"subject": "영미 문학 읽기",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "3-2",
+"subject": "매체 의사소통",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "3-2",
+"subject": "과학의 역사와 문화",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "3-2",
+"subject": "기후변화와 환경생태",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "3-2",
+"subject": "융합과학 탐구",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "3-2",
+"subject": "문화로 보는 한국사",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "3-2",
+"subject": "금융과 경제생활",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "3-2",
+"subject": "윤리문제 탐구",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "3-2",
+"subject": "기후변화와 지속가능한 세계",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "3-2",
+"subject": "심화 체육 전공 실기",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "3-2",
+"subject": "인간과 심리",
+"credits": 2,
+"kind": "개별선택",
+"area": "교양",
+"group": "택1(교양)",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "3-2",
+"subject": "생태와 환경",
+"credits": 2,
+"kind": "개별선택",
+"area": "교양",
+"group": "택1(교양)",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "3-2",
+"subject": "교육의 이해",
+"credits": 2,
+"kind": "개별선택",
+"area": "교양",
+"group": "택1(교양)",
+"open": true
+},
+{
+"cohortGrade": 2,
+"term": "3-2",
+"subject": "논술",
+"credits": 2,
+"kind": "개별선택",
+"area": "교양",
+"group": "택1(교양)",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "1-1",
+"subject": "공통국어1",
+"credits": 4,
+"kind": "공통",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "1-1",
+"subject": "공통수학1",
+"credits": 4,
+"kind": "공통",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "1-1",
+"subject": "공통영어1",
+"credits": 4,
+"kind": "공통",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "1-1",
+"subject": "한국사1",
+"credits": 3,
+"kind": "공통",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "1-1",
+"subject": "통합사회1",
+"credits": 4,
+"kind": "공통",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "1-1",
+"subject": "통합과학1",
+"credits": 4,
+"kind": "공통",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "1-1",
+"subject": "과학탐구실험1",
+"credits": 1,
+"kind": "공통",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "1-1",
+"subject": "체육1",
+"credits": 2,
+"kind": "공통",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "1-1",
+"subject": "정보",
+"credits": 3,
+"kind": "공통",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "1-2",
+"subject": "공통국어2",
+"credits": 4,
+"kind": "공통",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "1-2",
+"subject": "공통수학2",
+"credits": 4,
+"kind": "공통",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "1-2",
+"subject": "공통영어2",
+"credits": 4,
+"kind": "공통",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "1-2",
+"subject": "한국사2",
+"credits": 3,
+"kind": "공통",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "1-2",
+"subject": "통합사회2",
+"credits": 4,
+"kind": "공통",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "1-2",
+"subject": "통합과학2",
+"credits": 4,
+"kind": "공통",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "1-2",
+"subject": "과학탐구실험2",
+"credits": 1,
+"kind": "공통",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "1-2",
+"subject": "체육2",
+"credits": 2,
+"kind": "공통",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "1-2",
+"subject": "인공지능 기초",
+"credits": 3,
+"kind": "공통",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "2-1",
+"subject": "문학",
+"credits": 4,
+"kind": "학교지정",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "2-1",
+"subject": "대수",
+"credits": 4,
+"kind": "학교지정",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "2-1",
+"subject": "영어Ⅰ",
+"credits": 4,
+"kind": "학교지정",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "2-1",
+"subject": "운동과 건강",
+"credits": 2,
+"kind": "학교지정",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "2-1",
+"subject": "음악",
+"credits": 3,
+"kind": "학교지정",
+"area": "예술",
+"group": "음악↔미술",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "2-1",
+"subject": "미술",
+"credits": 3,
+"kind": "학교지정",
+"area": "예술",
+"group": "음악↔미술",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "2-1",
+"subject": "일본어",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택1",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "2-1",
+"subject": "중국어",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택1",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "2-1",
+"subject": "한문",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택1",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "2-1",
+"subject": "데이터 과학",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택1",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "2-1",
+"subject": "기하",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택3",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "2-1",
+"subject": "물리학",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택3",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "2-1",
+"subject": "화학",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택3",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "2-1",
+"subject": "생명과학",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택3",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "2-1",
+"subject": "지구과학",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택3",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "2-1",
+"subject": "융합과학 탐구",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택3",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "2-1",
+"subject": "세계시민과 지리",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택3",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "2-1",
+"subject": "세계사",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택3",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "2-1",
+"subject": "사회와 문화",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택3",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "2-1",
+"subject": "현대사회와 윤리",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택3",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "2-1",
+"subject": "사회문제 탐구",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택3",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "2-2",
+"subject": "화법과 언어",
+"credits": 4,
+"kind": "학교지정",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "2-2",
+"subject": "미적분Ⅰ",
+"credits": 4,
+"kind": "학교지정",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "2-2",
+"subject": "영어Ⅱ",
+"credits": 4,
+"kind": "학교지정",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "2-2",
+"subject": "스포츠 생활1",
+"credits": 2,
+"kind": "학교지정",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "2-2",
+"subject": "미술",
+"credits": 3,
+"kind": "학교지정",
+"area": "예술",
+"group": "미술↔음악",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "2-2",
+"subject": "음악",
+"credits": 3,
+"kind": "학교지정",
+"area": "예술",
+"group": "미술↔음악",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "2-2",
+"subject": "심화 일본어",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택1",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "2-2",
+"subject": "심화 중국어",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택1",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "2-2",
+"subject": "언어생활과 한자",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택1",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "2-2",
+"subject": "정보 과학",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택1",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "2-2",
+"subject": "인공지능 수학",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택3",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "2-2",
+"subject": "전자기와 양자",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택3",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "2-2",
+"subject": "화학 반응의 세계",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택3",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "2-2",
+"subject": "세포와 물질대사",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택3",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "2-2",
+"subject": "지구시스템과학",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택3",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "2-2",
+"subject": "융합과학 탐구",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택3",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "2-2",
+"subject": "도시의 미래 탐구",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택3",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "2-2",
+"subject": "동아시아 역사 기행",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택3",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "2-2",
+"subject": "법과 사회",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택3",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "2-2",
+"subject": "윤리와 사상",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택3",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "2-2",
+"subject": "사회문제 탐구",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택3",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "3-1",
+"subject": "독서와 작문",
+"credits": 3,
+"kind": "학교지정",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "3-1",
+"subject": "확률과 통계",
+"credits": 3,
+"kind": "학교지정",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "3-1",
+"subject": "영어 독해와 작문",
+"credits": 3,
+"kind": "학교지정",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "3-1",
+"subject": "스포츠 문화",
+"credits": 1,
+"kind": "학교지정",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "3-1",
+"subject": "미술 창작",
+"credits": 2,
+"kind": "개별선택",
+"area": "예술",
+"group": "택1(예술)",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "3-1",
+"subject": "음악 연주와 창작",
+"credits": 2,
+"kind": "개별선택",
+"area": "예술",
+"group": "택1(예술)",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "3-1",
+"subject": "일본어 회화",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "3-1",
+"subject": "중국어 회화",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "3-1",
+"subject": "생활과 한문",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "3-1",
+"subject": "프로그래밍",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "3-1",
+"subject": "인공지능과 미래사회",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": false
+},
+{
+"cohortGrade": 3,
+"term": "3-1",
+"subject": "미적분Ⅱ",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "3-1",
+"subject": "미디어 영어",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "3-1",
+"subject": "문학과 영상",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "3-1",
+"subject": "역학과 에너지",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "3-1",
+"subject": "물질과 에너지",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "3-1",
+"subject": "생물의 유전",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "3-1",
+"subject": "행성우주과학",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "3-1",
+"subject": "역사로 탐구하는 현대 세계",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "3-1",
+"subject": "경제",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "3-1",
+"subject": "인문학과 윤리",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "3-1",
+"subject": "한국지리 탐구",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "3-1",
+"subject": "기초 체육 전공 실기",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "3-1",
+"subject": "인간과 심리",
+"credits": 2,
+"kind": "개별선택",
+"area": "교양",
+"group": "택1(교양)",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "3-1",
+"subject": "생태와 환경",
+"credits": 2,
+"kind": "개별선택",
+"area": "교양",
+"group": "택1(교양)",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "3-1",
+"subject": "교육의 이해",
+"credits": 2,
+"kind": "개별선택",
+"area": "교양",
+"group": "택1(교양)",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "3-1",
+"subject": "논술",
+"credits": 2,
+"kind": "개별선택",
+"area": "교양",
+"group": "택1(교양)",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "3-2",
+"subject": "주제 탐구 독서",
+"credits": 3,
+"kind": "학교지정",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "3-2",
+"subject": "수학과제 탐구",
+"credits": 3,
+"kind": "학교지정",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "3-2",
+"subject": "심화 영어",
+"credits": 3,
+"kind": "학교지정",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "3-2",
+"subject": "스포츠 과학",
+"credits": 1,
+"kind": "학교지정",
+"area": "",
+"group": "",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "3-2",
+"subject": "미술 감상과 비평",
+"credits": 2,
+"kind": "개별선택",
+"area": "예술",
+"group": "택1(예술)",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "3-2",
+"subject": "음악 감상과 비평",
+"credits": 2,
+"kind": "개별선택",
+"area": "예술",
+"group": "택1(예술)",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "3-2",
+"subject": "일본 문화",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "3-2",
+"subject": "중국 문화",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "3-2",
+"subject": "한문 고전 읽기",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "3-2",
+"subject": "소프트웨어와 생활",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "3-2",
+"subject": "정보과제 연구",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": false
+},
+{
+"cohortGrade": 3,
+"term": "3-2",
+"subject": "수학과 문화",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "3-2",
+"subject": "영미 문학 읽기",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "3-2",
+"subject": "매체 의사소통",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "3-2",
+"subject": "과학의 역사와 문화",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "3-2",
+"subject": "기후변화와 환경생태",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "3-2",
+"subject": "융합과학 탐구",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "3-2",
+"subject": "문화로 보는 한국사",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "3-2",
+"subject": "금융과 경제생활",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "3-2",
+"subject": "윤리문제 탐구",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "3-2",
+"subject": "기후변화와 지속가능한 세계",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "3-2",
+"subject": "심화 체육 전공 실기",
+"credits": 3,
+"kind": "개별선택",
+"area": "",
+"group": "택5",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "3-2",
+"subject": "인간과 심리",
+"credits": 2,
+"kind": "개별선택",
+"area": "교양",
+"group": "택1(교양)",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "3-2",
+"subject": "생태와 환경",
+"credits": 2,
+"kind": "개별선택",
+"area": "교양",
+"group": "택1(교양)",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "3-2",
+"subject": "교육의 이해",
+"credits": 2,
+"kind": "개별선택",
+"area": "교양",
+"group": "택1(교양)",
+"open": true
+},
+{
+"cohortGrade": 3,
+"term": "3-2",
+"subject": "논술",
+"credits": 2,
+"kind": "개별선택",
+"area": "교양",
+"group": "택1(교양)",
+"open": true
+}
+]
+}
