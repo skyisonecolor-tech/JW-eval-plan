@@ -910,15 +910,20 @@
       });
     });
   };
+  // 출력 오류: 내용을 보여 주고 서버 이력에 남긴다
+  T.outError = function (what, e) {
+    App.report(what, e);
+    App.alert(esc(what) + ' 중 오류가 났습니다.<br><span class="note">' + esc(e && e.message || e) + '</span><br><br>이 내용은 관리자 이력에 자동으로 기록되었습니다. 작성한 내용은 그대로 저장되어 있습니다.<br>페이지를 새로고침(F5)한 뒤 다시 시도해 보세요.');
+  };
   App.ACT.tHwpx = function () {
     var done = App.busy('HWPX를 만드는 중…');
     App.Out.planBytes([{ subj: X.subj, plan: X.plan, std: X.std }]).then(function (b) { done(); App.download(b, S.term.year + '-' + S.term.sem + '_' + X.subj.grade + '학년_' + X.subj.name + '_평가계획서.hwpx'); })
-      .catch(function (e) { done(); App.alert(esc(e.message)); });
+      .catch(function (e) { done(); T.outError('HWPX 만들기', e); });
   };
   App.ACT.tPrev = function () {
     var done = App.busy('미리보기를 만드는 중…');
     App.Out.planBytes([{ subj: X.subj, plan: X.plan, std: X.std }]).then(function (b) { return root.HwpxPreview.render(root.JSZip, b, { title: X.subj.name }); })
-      .then(function (html) { done(); App.preview(html, X.subj.name + ' 인쇄 미리보기'); }).catch(function (e) { done(); App.alert(esc(e.message)); });
+      .then(function (html) { done(); App.preview(html, X.subj.name + ' 인쇄 미리보기'); }).catch(function (e) { done(); T.outError('인쇄 미리보기', e); });
   };
   // 서버에 아직 안 올라간 내용이 있을 때만 브라우저 기본 경고(문구·버튼은 브라우저가 정함)
   window.addEventListener('beforeunload', function (e) { if (X && !X.readonly && (Object.keys(X.dirty).length || syncing)) { T.stash(); e.preventDefault(); e.returnValue = ''; } });

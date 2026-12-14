@@ -114,6 +114,13 @@ var ServerCore = (function () {
       return ok({ active: active, tk: t, term: t ? val('term:' + t, null) : null, subjects: subs, status: st, terms: terms,
         curOverride: store.keys('curOverride').indexOf('curOverride') >= 0 ? 1 : 0, shared: store.keys('shared:').map(function (k) { return k.slice(7); }), roster: val('roster', []) });
     };
+    // 화면에서 난 오류를 이력(LOG)에 남긴다 — 원인 찾기용(내용은 1,500자까지)
+    A.clientError = function (req) {
+      var msg = String(req.msg || '').slice(0, 1500);
+      if (!msg) return ok();
+      log(String(req.by || '화면').slice(0, 30), 'client-error', req, msg);
+      return ok();
+    };
     A.getData = function (req) {
       var k = String(req.key || '');
       if (!/^(curOverride|shared:.+|pyeonje)$/.test(k)) return err('읽을 수 없는 자료입니다.');

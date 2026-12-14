@@ -30,10 +30,27 @@
     return (loaded[src] = new Promise(function (res, rej) { var s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = function () { rej(new Error(src + ' 를 불러오지 못했습니다')); }; document.head.appendChild(s); }));
   };
   var jcache = {};
-  App.VERSION = '1.3'; // 화면 파일 버전(바뀌면 브라우저가 새 자료·양식을 받음)
+  App.VERSION = '1.4'; // 화면 파일 버전(바뀌면 브라우저가 새 자료·양식을 받음)
   function vq(url) { return url + (url.indexOf('?') < 0 ? '?' : '&') + 'v=' + App.VERSION; }
-  App.getJSON = function (url) { if (!jcache[url]) jcache[url] = fetch(vq(url)).then(function (r) { if (!r.ok) throw new Error(url + ' ' + r.status); return r.json(); }); return jcache[url]; };
-  App.getBin = function (url) { if (!jcache['b:' + url]) jcache['b:' + url] = fetch(vq(url)).then(function (r) { if (!r.ok) throw new Error(url + ' ' + r.status); return r.arrayBuffer(); }); return jcache['b:' + url]; };
+  // 오류가 나면 서버 이력에 자동으로 남긴다(원인 찾기용). 같은 오류는 한 번만.
+  var reported = {};
+  App.report = function (where, e) {
+    try {
+      var X = App.Teacher && App.Teacher.X, msg = 'v' + App.VERSION + ' · ' + where + ' · ' + (e && e.message || e) + '\n' + String(e && e.stack || '').split('\n').slice(0, 6).join('\n') +
+        '\n과목: ' + (X ? X.subj.grade + '학년 ' + X.subj.name + ' / 단계 ' + X.step : (S.view || '')) + ' · ' + navigator.userAgent.replace(/^Mozilla\/5\.0 /, '').slice(0, 120);
+      if (reported[msg]) return; reported[msg] = 1;
+      root.Api.call('clientError', { tk: S.tk, sid: X ? X.subj.id : '', by: X ? X.me : '', msg: msg });
+    } catch (x) {}
+  };
+  root.addEventListener('error', function (ev) { if (ev.error) App.report('화면 오류', ev.error); });
+  root.addEventListener('unhandledrejection', function (ev) { App.report('처리 안 된 오류', ev.reason); });
+  // 한 번 실패한 요청을 계속 기억하지 않도록, 실패하면 캐시를 비운다
+  function cached(key, make) {
+    if (!jcache[key]) jcache[key] = make().catch(function (e) { delete jcache[key]; throw e; });
+    return jcache[key];
+  }
+  App.getJSON = function (url) { return cached(url, function () { return fetch(vq(url)).then(function (r) { if (!r.ok) throw new Error('자료 파일을 받지 못했습니다(' + url + ', ' + r.status + ')'); return r.json(); }); }); };
+  App.getBin = function (url) { return cached('b:' + url, function () { return fetch(vq(url)).then(function (r) { if (!r.ok) throw new Error('양식 파일을 받지 못했습니다(' + url + ', ' + r.status + ')'); return r.arrayBuffer(); }); }); };
 
   /* ---------- 창 ---------- */
   App.modal = function (html, opt) {
