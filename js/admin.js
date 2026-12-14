@@ -32,6 +32,7 @@
   }
   A.render = function () {
     S.view = 'admin';
+    setTimeout(function () { App.Out.preload(true); }, 1000);
     ensureTerm().then(function () {
       if (!Z.token) return App.home();
       App.setTop('<b>관리자</b> · ' + Z.term.year + '학년도 ' + Z.term.sem + '학기' + (S.boot.active && S.boot.active.year + '-' + S.boot.active.sem === Z.tk ? ' <span class="tag">현재 학기</span>' : ' <span class="tag" style="background:#fde8e6;color:#9b1c14">현재 학기 아님</span>'),

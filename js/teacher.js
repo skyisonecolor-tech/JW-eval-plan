@@ -74,6 +74,7 @@
         if (fresh) { Object.keys(base).forEach(function (k) { X.dirty[k] = 1; }); if (plan.std0) X.dirty.std0 = 1; }
         done(); T.render();
         T.mergeDraft().then(function () { if (fresh) T.save(); T.showSave(); });
+        setTimeout(function () { App.Out.preload(); }, 800); // 양식 미리 받기
       });
     });
   };
@@ -912,6 +913,7 @@
   };
   // 출력 오류: 내용을 보여 주고 서버 이력에 남긴다
   T.outError = function (what, e) {
+    if (e && e.offline) return App.alert(esc(App.OFFLINE_MSG).replace(/\n/g, '<br>'), '인터넷 연결 끊김');
     App.report(what, e);
     App.alert(esc(what) + ' 중 오류가 났습니다.<br><span class="note">' + esc(e && e.message || e) + '</span><br><br>이 내용은 관리자 이력에 자동으로 기록되었습니다. 작성한 내용은 그대로 저장되어 있습니다.<br>페이지를 새로고침(F5)한 뒤 다시 시도해 보세요.');
   };

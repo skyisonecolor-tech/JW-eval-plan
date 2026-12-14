@@ -17,6 +17,13 @@
     var H = root.HwpxGen.create({ JSZip: root.JSZip, DOMParser: root.DOMParser, XMLSerializer: root.XMLSerializer });
     return (N = App.getBin('templates/notice.hwpx').then(function (b) { return H.loadNotice(b); }).catch(function (e) { N = null; throw e; }));
   };
+  // 인터넷이 될 때 양식을 미리 받아 둔다 → 작성 중 인터넷이 끊겨도 HWPX·미리보기 가능
+  Out.preload = function (withNotice) {
+    if (!navigator.onLine) return;
+    Out.gen().catch(function () {});
+    if (withNotice) Out.noticeGen().catch(function () {});
+  };
+  root.addEventListener('online', function () { if (App.Teacher && App.Teacher.X || S.view === 'admin') Out.preload(S.view === 'admin'); });
   Out.excel = function () { return App.loadScript('lib/exceljs.min.js').then(function () { return root.ExcelJS; }); };
   Out.pdfjs = function () {
     return App.loadScript('lib/pdf.min.js').then(function () { var p = root.pdfjsLib; p.GlobalWorkerOptions.workerSrc = 'lib/pdf.worker.min.js'; return p; });

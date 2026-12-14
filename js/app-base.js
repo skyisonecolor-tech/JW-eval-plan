@@ -30,12 +30,13 @@
     return (loaded[src] = new Promise(function (res, rej) { var s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = function () { rej(new Error(src + ' 를 불러오지 못했습니다')); }; document.head.appendChild(s); }));
   };
   var jcache = {};
-  App.VERSION = '1.4'; // 화면 파일 버전(바뀌면 브라우저가 새 자료·양식을 받음)
+  App.VERSION = '1.5'; // 화면 파일 버전(바뀌면 브라우저가 새 자료·양식을 받음)
   function vq(url) { return url + (url.indexOf('?') < 0 ? '?' : '&') + 'v=' + App.VERSION; }
   // 오류가 나면 서버 이력에 자동으로 남긴다(원인 찾기용). 같은 오류는 한 번만.
   var reported = {};
   App.report = function (where, e) {
     try {
+      if (e && e.offline || !navigator.onLine) return; // 인터넷이 끊긴 경우는 기록하지 않음
       var X = App.Teacher && App.Teacher.X, msg = 'v' + App.VERSION + ' · ' + where + ' · ' + (e && e.message || e) + '\n' + String(e && e.stack || '').split('\n').slice(0, 6).join('\n') +
         '\n과목: ' + (X ? X.subj.grade + '학년 ' + X.subj.name + ' / 단계 ' + X.step : (S.view || '')) + ' · ' + navigator.userAgent.replace(/^Mozilla\/5\.0 /, '').slice(0, 120);
       if (reported[msg]) return; reported[msg] = 1;
@@ -50,7 +51,9 @@
     return jcache[key];
   }
   App.getJSON = function (url) { return cached(url, function () { return fetch(vq(url)).then(function (r) { if (!r.ok) throw new Error('자료 파일을 받지 못했습니다(' + url + ', ' + r.status + ')'); return r.json(); }); }); };
-  App.getBin = function (url) { return cached('b:' + url, function () { return fetch(vq(url)).then(function (r) { if (!r.ok) throw new Error('양식 파일을 받지 못했습니다(' + url + ', ' + r.status + ')'); return r.arrayBuffer(); }); }); };
+  App.OFFLINE_MSG = '인터넷 연결이 끊겨 한글 양식 파일을 받지 못했습니다.\n인터넷에 연결된 뒤 다시 눌러 주세요. (작성한 내용은 이 컴퓨터에 저장되어 있습니다)';
+  function netFail(e) { if (!navigator.onLine || /Failed to fetch|NetworkError|Load failed|network/i.test(String(e && e.message))) { var x = new Error(App.OFFLINE_MSG); x.offline = true; throw x; } throw e; }
+  App.getBin = function (url) { return cached('b:' + url, function () { return fetch(vq(url)).catch(netFail).then(function (r) { if (!r.ok) throw new Error('양식 파일을 받지 못했습니다(' + url + ', ' + r.status + ')'); return r.arrayBuffer(); }); }); };
 
   /* ---------- 창 ---------- */
   App.modal = function (html, opt) {
